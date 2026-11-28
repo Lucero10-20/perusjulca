@@ -13,6 +13,9 @@ let conexion = mysql.createConnection({
     user: process.env["USUARIO MYSQL"],
     password: process.env["CONTRASEÑA DE MYSQL"]
 });
+console.log("MYSQLHOST:", process.env.MYSQLHOST);
+console.log("MYSQLDATABASE:", process.env["BASE DE DATOS MYSQL"]);
+console.log("MYSQLUSER:", process.env["USUARIO MYSQL"] ? "Configurado" : "No encontrado");
 app.set("view engine", "ejs");
 app.use(express.json());
 app.use(express.urlencoded({extended:false}))
