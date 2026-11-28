@@ -6,12 +6,12 @@ app.use("/css", express.static(__dirname + "/css"));
 app.use("/img", express.static(__dirname + "/img"));
 app.use("/js", express.static(__dirname + "/js"));
 
-let conexion=mysql.createConnection({
+let conexion = mysql.createConnection({
     host: process.env.MYSQLHOST,
     port: process.env.MYSQLPORT,
-    database: process.env.MYSQLDATABASE,
-    user: process.env.MYSQLUSER,
-    password: process.env.MYSQLPASSWORD
+    database: process.env["BASE DE DATOS MYSQL"],
+    user: process.env["USUARIO MYSQL"],
+    password: process.env["CONTRASEÑA DE MYSQL"]
 });
 app.set("view engine", "ejs");
 app.use(express.json());
