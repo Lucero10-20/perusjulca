@@ -34,7 +34,9 @@ app.post('/validar', function(req, res){
   let registrar= "INSERT INTO info (nombres, celular, correo, mensaje) VALUES ('"+nombres+"','"+celular+"','"+correo+"','"+mensaje+"')"
 conexion.query(registrar, function(error){
     if (error) {
-        throw error;
+    console.error("Error al guardar:", error);
+    return res.status(500).send("Error al guardar los datos en la base de datos.");
+    }
     }else{
         //console.log("Datos almacenados correctamente");
         res.send(`
