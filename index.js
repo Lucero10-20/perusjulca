@@ -13,6 +13,13 @@ let conexion = mysql.createConnection({
     user: process.env["USUARIO MYSQL"],
     password: process.env["CONTRASEÑA DE MYSQL"]
 });
+console.log("VARIABLES MYSQL:", {
+    host: !!process.env.MYSQLHOST,
+    database: !!process.env.MYSQL_DATABASE,
+    user: !!process.env.MYSQLUSER,
+    password: !!process.env.MYSQLPASSWORD,
+    port: !!process.env.MYSQLPORT
+});
 console.log("Host:", process.env.MYSQLHOST);
 console.log("Base de datos:", process.env["BASE DE DATOS MYSQL"]);
 console.log("Usuario:", process.env["USUARIO MYSQL"]);
