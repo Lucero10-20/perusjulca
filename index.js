@@ -13,6 +13,13 @@ let conexion=mysql.createConnection({
     user: process.env.MYSQLUSER,
     password: process.env.MYSQLPASSWORD
 });
+conexion.connect(function(error){
+    if (error) {
+        console.log("Error de conexión:", error.message);
+    } else {
+        console.log("Conectado a MySQL");
+    }
+});
 app.set("view engine", "ejs");
 app.use(express.json());
 app.use(express.urlencoded({extended:false}))
