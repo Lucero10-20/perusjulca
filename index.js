@@ -9,7 +9,7 @@ app.use("/js", express.static(__dirname + "/js"));
 let conexion=mysql.createConnection({
     host: process.env.MYSQLHOST,
     port: process.env.MYSQLPORT,
-    database: process.env.MYSQLDATABASE,
+    database: process.env.MYSQL_DATABASE,
     user: process.env.MYSQLUSER,
     password: process.env.MYSQLPASSWORD
 });
