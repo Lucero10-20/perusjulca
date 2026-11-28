@@ -31,16 +31,15 @@ app.post('/validar', function(req, res){
   let registrar= "INSERT INTO info (nombres, celular, correo, mensaje) VALUES ('"+nombres+"','"+celular+"','"+correo+"','"+mensaje+"')"
 conexion.query(registrar, function(error){
     if (error) {
-        throw error;
-    }else{
-        //console.log("Datos almacenados correctamente");
-        res.send(`
-            <script>
-                alert("Datos enviados correctamente");
-                window.location.href="/";
-            </script>
-            `);
+        console.log(error);
+        return res.send("Error al guardar los datos");
     }
+    res.send(`
+        <script>
+            alert("Datos enviados correctamente");
+            window.location.href="/";
+        </script>
+    `);
 });
 });
 
