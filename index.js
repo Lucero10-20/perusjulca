@@ -10,12 +10,14 @@ let conexion = mysql.createConnection({
     host: process.env.MYSQLHOST,
     port: process.env.MYSQLPORT,
     database: process.env["BASE DE DATOS MYSQL"],
-    user: process.env.MYSQLUSER,
-    password: process.env.MYSQLPASSWORD
+    user: process.env["USUARIO MYSQL"],
+    password: process.env["CONTRASEÑA DE MYSQL"]
 });
-console.log("MYSQLHOST:", process.env.MYSQLHOST);
-console.log("MYSQLDATABASE:", process.env["BASE DE DATOS MYSQL"]);
-console.log("MYSQLUSER:", process.env["USUARIO MYSQL"] ? "Configurado" : "No encontrado");
+console.log("Host:", process.env.MYSQLHOST);
+console.log("Base de datos:", process.env["BASE DE DATOS MYSQL"]);
+console.log("Usuario:", process.env["USUARIO MYSQL"]);
+console.log("Puerto:", process.env.MYSQLPORT);
+console.log("Contraseña configurada:", !!process.env["CONTRASEÑA DE MYSQL"]);
 app.set("view engine", "ejs");
 app.use(express.json());
 app.use(express.urlencoded({extended:false}))
