@@ -9,7 +9,7 @@ app.use("/js", express.static(__dirname + "/js"));
 let conexion=mysql.createConnection({
     host: process.env.MYSQLHOST,
     port: process.env.MYSQLPORT,
-    database: process.env.MYSQL_DATABASE,
+    database: process.env.MYSQL_DATABASE || process.env.MYSQLDATABASE,
     user: process.env.MYSQLUSER,
     password: process.env.MYSQLPASSWORD
 });
@@ -36,7 +36,7 @@ app.post('/validar', function(req, res){
   let mensaje=datos.mensaje;
 
   let registrar= "INSERT INTO info (nombres, celular, correo, mensaje) VALUES ('"+nombres+"','"+celular+"','"+correo+"','"+mensaje+"')"
-conexion.query(registrar, function(error){
+conexion.query(registrar, [nombres, celular, correo, mensaje], function(error){
     if (error) {
         console.log(error);
         return res.send("Error al guardar los datos");
